@@ -1,5 +1,5 @@
 import { Injectable, Logger } from "@nestjs/common";
-import type { SuggestionTone, ConversationPriority, Prisma } from "@prisma/client";
+import type { SuggestionTone, ConversationPriority } from "@prisma/client";
 import { PrismaService } from "../../prisma/prisma.service.js";
 import { AiProviderService } from "./ai-provider.service.js";
 import type { AssistDto, EscalateDto, SuggestReplyDto, ToneVariant } from "./dto/ai.dto.js";
@@ -147,7 +147,7 @@ export class AiService {
           promptVersion: "v2-knowledge-retrieval",
           responseText: suggestion,
           confidenceScore: confidence,
-          sourceCitationsJson: citations as unknown as Prisma.InputJsonValue,
+          sourceCitationsJson: JSON.parse(JSON.stringify(citations)),
           createdById: member.userId,
         },
       });
