@@ -1,0 +1,426 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum WorkspaceRole {
+  owner
+  admin
+  support_agent
+}
+
+enum MembershipStatus {
+  active
+  invited
+  disabled
+}
+
+enum SourceType {
+  article
+  upload
+  faq_import
+  url_import
+  internal_note
+}
+
+enum SourceStatus {
+  draft
+  processing
+  ready
+  failed
+}
+
+enum ArticleStatus {
+  draft
+  published
+  archived
+}
+
+enum DocumentStatus {
+  uploaded
+  processing
+  indexed
+  failed
+}
+
+enum ConversationStatus {
+  open
+  pending
+  resolved
+  escalated
+}
+
+enum ConversationPriority {
+  low
+  medium
+  high
+  urgent
+}
+
+enum ConversationChannel {
+  chat
+  email
+  web
+}
+
+enum MessageSenderType {
+  customer
+  agent
+  ai
+  system
+}
+
+enum SuggestionType {
+  reply
+  summary
+  answer
+}
+
+enum SuggestionTone {
+  professional
+  friendly
+  concise
+  empathetic
+}
+
+enum EscalationTriggerType {
+  low_confidence
+  manual
+  sla
+  policy
+}
+
+model User {
+  id                 String               @id @default(cuid())
+  email              String               @unique
+  passwordHash       String
+  firstName          String
+  lastName           String
+  avatarUrl          String?
+  createdAt          DateTime             @default(now())
+  updatedAt          DateTime             @updatedAt
+  memberships        WorkspaceMember[]
+  sessions           Session[]
+  passwordResetTokens PasswordResetToken[]
+  createdSources     KnowledgeSource[]    @relation("SourceCreator")
+  createdArticles    KnowledgeArticle[]   @relation("ArticleCreator")
+  updatedArticles    KnowledgeArticle[]   @relation("ArticleUpdater")
+  assignedConversations Conversation[]    @relation("AssignedConversations")
+  conversationMessages ConversationMessage[]
+  conversationNotes  ConversationNote[]
+  aiSuggestions      AiSuggestion[]
+  escalationEvents   EscalationEvent[]    @relation("EscalationActor")
+  auditLogs          AuditLog[]
+}
+
+model Workspace {
+  id                 String               @id @default(cuid())
+  name               String
+  slug               String               @unique
+  logoUrl            String?
+  brandColor         String?
+  plan               String               @default("starter")
+  createdAt          DateTime             @default(now())
+  updatedAt          DateTime             @updatedAt
+  members            WorkspaceMember[]
+  sources            KnowledgeSource[]
+  articles           KnowledgeArticle[]
+  documents          KnowledgeDocument[]
+  categories         KnowledgeCategory[]
+  tags               KnowledgeTag[]
+  chunks             KnowledgeChunk[]
+  customers          Customer[]
+  conversations      Conversation[]
+  suggestions        AiSuggestion[]
+  escalations        EscalationEvent[]
+  auditLogs          AuditLog[]
+  apiKeys            ApiKey[]
+  usageMetrics       UsageMetricDaily[]
+  jobRuns            JobRun[]
+}
+
+model WorkspaceMember {
+  id          String            @id @default(cuid())
+  workspaceId String
+  userId      String
+  role        WorkspaceRole
+  status      MembershipStatus  @default(active)
+  createdAt   DateTime          @default(now())
+  workspace   Workspace         @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  user        User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([workspaceId, userId])
+}
+
+model Session {
+  id               String   @id @default(cuid())
+  userId           String
+  refreshTokenHash String
+  expiresAt        DateTime
+  createdAt        DateTime @default(now())
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model PasswordResetToken {
+  id        String    @id @default(cuid())
+  userId    String
+  tokenHash String
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model KnowledgeSource {
+  id             String             @id @default(cuid())
+  workspaceId    String
+  type           SourceType
+  name           String
+  status         SourceStatus       @default(draft)
+  ingestionError String?
+  createdById    String
+  createdAt      DateTime           @default(now())
+  updatedAt      DateTime           @updatedAt
+  workspace      Workspace          @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  createdBy      User               @relation("SourceCreator", fields: [createdById], references: [id], onDelete: Cascade)
+  articles       KnowledgeArticle[]
+  documents      KnowledgeDocument[]
+  chunks         KnowledgeChunk[]
+  jobRuns        JobRun[]
+}
+
+model KnowledgeArticle {
+  id           String                @id @default(cuid())
+  workspaceId  String
+  sourceId     String?
+  title        String
+  slug         String
+  summary      String?
+  content      String
+  status       ArticleStatus         @default(draft)
+  categoryId   String?
+  createdById  String
+  updatedById  String
+  publishedAt  DateTime?
+  createdAt    DateTime              @default(now())
+  updatedAt    DateTime              @updatedAt
+  workspace    Workspace             @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  source       KnowledgeSource?      @relation(fields: [sourceId], references: [id], onDelete: SetNull)
+  category     KnowledgeCategory?    @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  createdBy    User                  @relation("ArticleCreator", fields: [createdById], references: [id], onDelete: Cascade)
+  updatedBy    User                  @relation("ArticleUpdater", fields: [updatedById], references: [id], onDelete: Cascade)
+  tags         KnowledgeArticleTag[]
+  chunks       KnowledgeChunk[]
+
+  @@unique([workspaceId, slug])
+}
+
+model KnowledgeDocument {
+  id            String           @id @default(cuid())
+  workspaceId   String
+  sourceId      String
+  fileName      String
+  mimeType      String
+  fileSize      Int
+  storagePath   String
+  extractedText String?
+  status        DocumentStatus   @default(uploaded)
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+  workspace     Workspace        @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  source        KnowledgeSource  @relation(fields: [sourceId], references: [id], onDelete: Cascade)
+  chunks        KnowledgeChunk[]
+}
+
+model KnowledgeCategory {
+  id          String             @id @default(cuid())
+  workspaceId String
+  name        String
+  slug        String
+  description String?
+  workspace   Workspace          @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  articles    KnowledgeArticle[]
+
+  @@unique([workspaceId, slug])
+}
+
+model KnowledgeTag {
+  id          String                @id @default(cuid())
+  workspaceId String
+  name        String
+  slug        String
+  workspace   Workspace             @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  articles    KnowledgeArticleTag[]
+
+  @@unique([workspaceId, slug])
+}
+
+model KnowledgeArticleTag {
+  articleId String
+  tagId     String
+  article   KnowledgeArticle @relation(fields: [articleId], references: [id], onDelete: Cascade)
+  tag       KnowledgeTag     @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([articleId, tagId])
+}
+
+model KnowledgeChunk {
+  id           String             @id @default(cuid())
+  workspaceId  String
+  sourceId     String
+  articleId    String?
+  documentId   String?
+  content      String
+  tokenCount   Int
+  vectorRef    String?
+  metadataJson Json?
+  createdAt    DateTime           @default(now())
+  workspace    Workspace          @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  source       KnowledgeSource    @relation(fields: [sourceId], references: [id], onDelete: Cascade)
+  article      KnowledgeArticle?  @relation(fields: [articleId], references: [id], onDelete: SetNull)
+  document     KnowledgeDocument? @relation(fields: [documentId], references: [id], onDelete: SetNull)
+}
+
+model Customer {
+  id           String         @id @default(cuid())
+  workspaceId  String
+  email        String
+  name         String
+  company      String?
+  externalRef  String?
+  metadataJson Json?
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+  workspace    Workspace      @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  conversations Conversation[]
+
+  @@unique([workspaceId, email])
+}
+
+model Conversation {
+  id            String                @id @default(cuid())
+  workspaceId   String
+  subject       String
+  status        ConversationStatus    @default(open)
+  priority      ConversationPriority  @default(medium)
+  channel       ConversationChannel   @default(chat)
+  customerId    String
+  assignedToId  String?
+  lastMessageAt DateTime              @default(now())
+  createdAt     DateTime              @default(now())
+  updatedAt     DateTime              @updatedAt
+  workspace     Workspace             @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  customer      Customer              @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  assignedTo    User?                 @relation("AssignedConversations", fields: [assignedToId], references: [id], onDelete: SetNull)
+  messages      ConversationMessage[]
+  notes         ConversationNote[]
+  suggestions   AiSuggestion[]
+  escalations   EscalationEvent[]
+}
+
+model ConversationMessage {
+  id                  String           @id @default(cuid())
+  conversationId      String
+  senderType          MessageSenderType
+  senderUserId        String?
+  content             String
+  sourceCitationsJson Json?
+  confidenceScore     Float?
+  wasEscalated        Boolean          @default(false)
+  createdAt           DateTime         @default(now())
+  conversation        Conversation     @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  senderUser          User?            @relation(fields: [senderUserId], references: [id], onDelete: SetNull)
+}
+
+model ConversationNote {
+  id             String        @id @default(cuid())
+  conversationId String
+  authorId       String
+  content        String
+  createdAt      DateTime      @default(now())
+  conversation   Conversation  @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  author         User          @relation(fields: [authorId], references: [id], onDelete: Cascade)
+}
+
+model AiSuggestion {
+  id                  String          @id @default(cuid())
+  workspaceId         String
+  conversationId      String
+  messageId           String?
+  type                SuggestionType
+  tone                SuggestionTone?
+  promptVersion       String
+  responseText        String
+  confidenceScore     Float
+  sourceCitationsJson Json?
+  createdById         String
+  createdAt           DateTime        @default(now())
+  workspace           Workspace       @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  conversation        Conversation    @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  createdBy           User            @relation(fields: [createdById], references: [id], onDelete: Cascade)
+}
+
+model EscalationEvent {
+  id           String                @id @default(cuid())
+  workspaceId  String
+  conversationId String
+  reason       String
+  triggerType  EscalationTriggerType
+  createdById  String?
+  createdAt    DateTime              @default(now())
+  workspace    Workspace             @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  conversation Conversation          @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  createdBy    User?                 @relation("EscalationActor", fields: [createdById], references: [id], onDelete: SetNull)
+}
+
+model AuditLog {
+  id          String   @id @default(cuid())
+  workspaceId String
+  actorUserId String?
+  action      String
+  entityType  String
+  entityId    String
+  metadataJson Json?
+  createdAt   DateTime @default(now())
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  actor       User?     @relation(fields: [actorUserId], references: [id], onDelete: SetNull)
+}
+
+model ApiKey {
+  id          String   @id @default(cuid())
+  workspaceId String
+  label       String
+  lastFour    String
+  createdAt   DateTime @default(now())
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+}
+
+model UsageMetricDaily {
+  id                 String   @id @default(cuid())
+  workspaceId        String
+  date               DateTime
+  messagesHandled    Int      @default(0)
+  aiRepliesGenerated Int      @default(0)
+  escalations        Int      @default(0)
+  workspace          Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@unique([workspaceId, date])
+}
+
+model JobRun {
+  id           String   @id @default(cuid())
+  workspaceId  String
+  sourceId     String?
+  jobType      String
+  status       String
+  startedAt    DateTime @default(now())
+  completedAt  DateTime?
+  errorMessage String?
+  metadataJson Json?
+  workspace    Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  source       KnowledgeSource? @relation(fields: [sourceId], references: [id], onDelete: SetNull)
+}

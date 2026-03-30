@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+@theme {
+  --font-inter: Inter, sans-serif;
+  --font-inter-tight: Inter Tight, sans-serif;
+
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.5;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.5715;
+  --text-base: 1rem;
+  --text-base--line-height: 1.5;
+  --text-base--letter-spacing: -0.017em;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.5;
+  --text-lg--letter-spacing: -0.017em;
+  --text-xl: 1.25rem;
+  --text-xl--line-height: 1.5;
+  --text-xl--letter-spacing: -0.017em;
+  --text-2xl: 1.5rem;
+  --text-2xl--line-height: 1.415;
+  --text-2xl--letter-spacing: -0.017em;
+  --text-3xl: 2rem;
+  --text-3xl--line-height: 1.3125;
+  --text-3xl--letter-spacing: -0.017em;
+  --text-4xl: 2.5rem;
+  --text-4xl--line-height: 1.25;
+  --text-4xl--letter-spacing: -0.017em;
+  --text-5xl: 3.25rem;
+  --text-5xl--line-height: 1.2;
+  --text-5xl--letter-spacing: -0.017em;
+  --text-6xl: 3.75rem;
+  --text-6xl--line-height: 1.1666;
+  --text-6xl--letter-spacing: -0.017em;
+  --text-7xl: 4.5rem;
+  --text-7xl--line-height: 1.1666;
+  --text-7xl--letter-spacing: -0.017em;
+}
+
+@layer base {
+  :root {
+    --bg: #ffffff;
+    --panel: #ffffff;
+    --panel-strong: #fafafa;
+    --foreground: #18181b;
+    --muted: #71717a;
+    --line: rgba(228, 228, 231, 0.9);
+    --brand: #18181b;
+    --brand-dark: #09090b;
+    --accent: #27272a;
+    --success: #15803d;
+  }
+
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    box-sizing: border-box;
+    border-color: var(--color-zinc-200, currentColor);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background:
+      radial-gradient(circle at top center, rgba(24, 24, 27, 0.06), transparent 24%),
+      linear-gradient(180deg, #ffffff 0%, #fafafa 40%, #f4f4f5 100%);
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}
+
+@utility sf-container {
+  @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
+}
+
+@utility sf-card {
+  @apply rounded-2xl border border-zinc-200/80 bg-white shadow-[0_1px_2px_0_rgba(24,24,27,0.04),0_16px_40px_-24px_rgba(24,24,27,0.24)];
+}
+
+@utility sf-shell {
+  @apply min-h-screen;
+}
+
+@utility sf-panel-gradient {
+  background:
+    linear-gradient(var(--color-white), var(--color-white)) padding-box,
+    linear-gradient(120deg, var(--color-zinc-300), var(--color-zinc-100), var(--color-zinc-300)) border-box;
+}
+
+@utility sf-surface {
+  @apply rounded-2xl border border-transparent;
+  background:
+    linear-gradient(var(--color-white), var(--color-white)) padding-box,
+    linear-gradient(120deg, var(--color-zinc-300), var(--color-zinc-100), var(--color-zinc-300)) border-box;
+  box-shadow: 0 1px 2px 0 rgba(24, 24, 27, 0.04), 0 12px 32px -24px rgba(24, 24, 27, 0.18);
+}
+
+@utility sf-pill {
+  @apply inline-flex items-center rounded-full border border-zinc-200 bg-white px-3 py-1 text-xs font-medium uppercase tracking-[0.18em] text-zinc-500 shadow-sm;
+}
+
+@utility sf-muted {
+  @apply text-sm text-zinc-500;
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center rounded-md border border-transparent px-4 py-2 text-sm font-medium tracking-normal transition duration-200 ease-out hover:-translate-y-0.5 hover:shadow-[0_12px_28px_-16px_rgba(24,24,27,0.35)] active:translate-y-0 disabled:pointer-events-none disabled:translate-y-0 disabled:opacity-60 disabled:shadow-sm;
+}
+
+@utility btn-sm {
+  @apply inline-flex items-center justify-center rounded-md border border-transparent px-2 py-1 text-sm font-medium tracking-normal transition duration-200 ease-out hover:-translate-y-0.5 hover:shadow-[0_10px_24px_-16px_rgba(24,24,27,0.32)] active:translate-y-0 disabled:pointer-events-none disabled:translate-y-0 disabled:opacity-60 disabled:shadow-sm;
+}
+
+@utility sf-button {
+  @apply inline-flex items-center justify-center rounded-md border border-transparent px-4 py-2 text-sm font-medium tracking-normal transition duration-200 ease-out hover:-translate-y-0.5 hover:shadow-[0_12px_28px_-16px_rgba(24,24,27,0.35)] active:translate-y-0 disabled:pointer-events-none disabled:translate-y-0 disabled:opacity-60 disabled:shadow-sm;
+}
+
+@utility sf-button-primary {
+  @apply bg-zinc-900 text-zinc-100 shadow-sm hover:bg-zinc-800;
+}
+
+@utility sf-button-secondary {
+  @apply border-zinc-200 bg-white text-zinc-600 shadow-sm hover:border-zinc-300 hover:bg-zinc-50 hover:text-zinc-900;
+}
+
+@utility sf-input {
+  @apply w-full rounded-md border border-zinc-200 bg-white px-4 py-2 text-sm text-zinc-700 shadow-sm shadow-black/5 outline-none placeholder:text-zinc-400 focus:border-zinc-400;
+}
+
+@utility sf-textarea {
+  @apply w-full rounded-md border border-zinc-200 bg-white px-4 py-3 text-sm text-zinc-700 shadow-sm shadow-black/5 outline-none placeholder:text-zinc-400 focus:border-zinc-400;
+}
+
+@utility no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
