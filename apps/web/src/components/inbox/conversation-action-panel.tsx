@@ -90,10 +90,10 @@ export function ConversationActionPanel({
   }
 
   return (
-    <div className="rounded-lg border border-transparent p-6 [background:linear-gradient(var(--color-white),var(--color-zinc-50))_padding-box,linear-gradient(120deg,var(--color-zinc-300),var(--color-zinc-100),var(--color-zinc-300))_border-box]">
+    <div className="rounded-2xl border border-gray-200/60 bg-white/70 backdrop-blur-sm p-6 shadow-lg shadow-black/[0.03]">
       <div className="flex items-center justify-between">
-        <h2 className="font-inter-tight text-2xl font-semibold text-zinc-900">Notes and actions</h2>
-        <div className="text-sm text-zinc-500">{notes.length} notes</div>
+        <h2 className="font-inter-tight text-2xl font-semibold text-gray-800">Notes and actions</h2>
+        <div className="text-sm text-gray-500">{notes.length} notes</div>
       </div>
 
       <div className="mt-4 flex flex-wrap gap-3">
@@ -105,8 +105,8 @@ export function ConversationActionPanel({
             onClick={() => handleStatusChange(option)}
             className={
               status === option
-                ? "btn bg-zinc-900 text-zinc-100 shadow-sm hover:bg-zinc-800"
-                : "btn bg-white text-zinc-600 shadow-sm hover:text-zinc-900"
+                ? "btn bg-linear-to-t from-blue-600 to-blue-500 text-white shadow-sm hover:shadow-md"
+                : "btn bg-white text-gray-700 border border-gray-200 shadow-sm hover:bg-gray-50"
             }
           >
             {option[0].toUpperCase() + option.slice(1)}
@@ -116,27 +116,27 @@ export function ConversationActionPanel({
 
       <div className="mt-5 grid gap-3">
         {notes.map((savedNote) => (
-          <div key={savedNote.id} className="rounded-md border border-zinc-200 bg-white px-4 py-3">
-            <div className="text-sm text-zinc-500">{savedNote.author}</div>
+          <div key={savedNote.id} className="rounded-lg border border-gray-200/60 bg-white px-4 py-3">
+            <div className="text-sm text-gray-500">{savedNote.author}</div>
             <div className="mt-2 text-sm leading-7">{savedNote.content}</div>
           </div>
         ))}
       </div>
 
       <div className="mt-5 grid gap-3">
-        <div className="text-sm uppercase tracking-[0.18em] text-zinc-500">AI history</div>
+        <div className="text-sm uppercase tracking-[0.18em] text-gray-500">AI history</div>
         {suggestions.map((suggestion) => (
-          <div key={suggestion.id} className="rounded-md border border-zinc-200 bg-white px-4 py-3">
+          <div key={suggestion.id} className="rounded-lg border border-gray-200/60 bg-white px-4 py-3">
             <div className="flex items-center justify-between text-sm">
-              <div className="capitalize text-zinc-500">{suggestion.tone ?? "professional"} reply</div>
-              <div className="text-zinc-500">Confidence {suggestion.confidenceScore}</div>
+              <div className="capitalize text-gray-500">{suggestion.tone ?? "professional"} reply</div>
+              <div className="text-gray-500">Confidence {suggestion.confidenceScore}</div>
             </div>
             <div className="mt-2 text-sm leading-7">{suggestion.responseText}</div>
           </div>
         ))}
         {escalations.map((escalation) => (
-          <div key={escalation.id} className="rounded-md border border-amber-200 bg-amber-50 px-4 py-3">
-            <div className="text-sm text-zinc-500">Escalated • {escalation.triggerType}</div>
+          <div key={escalation.id} className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3">
+            <div className="text-sm text-gray-500">Escalated • {escalation.triggerType}</div>
             <div className="mt-2 text-sm leading-7">{escalation.reason}</div>
           </div>
         ))}
@@ -154,7 +154,7 @@ export function ConversationActionPanel({
           <div className="rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">{success}</div>
         ) : null}
         <div className="grid gap-2 text-sm">
-          <span className="text-zinc-500">Reply tone</span>
+          <span className="text-gray-500">Reply tone</span>
           <select
             value={tone}
             onChange={(event) => setTone(event.target.value as "professional" | "friendly" | "empathetic" | "concise")}
@@ -167,13 +167,13 @@ export function ConversationActionPanel({
           </select>
         </div>
         <div className="flex flex-wrap gap-3">
-          <button disabled={isPending} className="btn bg-zinc-900 text-zinc-100 shadow-sm hover:bg-zinc-800">
+          <button disabled={isPending} className="btn bg-linear-to-t from-blue-600 to-blue-500 text-white shadow-sm hover:shadow-md">
             {isPending ? "Saving..." : "Add Internal Note"}
           </button>
           <button
             type="button"
             disabled={isPending}
-            className="btn bg-white text-zinc-600 shadow-sm hover:text-zinc-900"
+            className="btn bg-white text-gray-700 border border-gray-200 shadow-sm hover:bg-gray-50"
             onClick={handleSuggestReply}
           >
             Generate AI Reply
@@ -181,7 +181,7 @@ export function ConversationActionPanel({
           <button
             type="button"
             disabled={isPending}
-            className="btn bg-white text-zinc-600 shadow-sm hover:text-zinc-900"
+            className="btn bg-white text-gray-700 border border-gray-200 shadow-sm hover:bg-gray-50"
             onClick={handleEscalate}
           >
             Escalate to Human

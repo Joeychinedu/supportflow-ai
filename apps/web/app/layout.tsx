@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
-      <body className={`${inter.variable} ${interTight.variable} font-inter bg-white text-zinc-900 antialiased tracking-tight`}>
+      <body className={`${inter.variable} ${interTight.variable} font-inter bg-gray-50 text-gray-800 antialiased tracking-tight`}>
         <div className="flex min-h-screen flex-col overflow-hidden supports-[overflow:clip]:overflow-clip">
           {children}
         </div>

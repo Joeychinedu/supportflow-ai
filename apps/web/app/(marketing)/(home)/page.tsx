@@ -321,8 +321,8 @@ function PricingCard({
             href="/signup"
             className={
               inverted
-                ? "btn w-full bg-white text-zinc-600 shadow-sm hover:text-zinc-900"
-                : "btn w-full bg-linear-to-r from-zinc-700 to-zinc-900 text-zinc-100 shadow-sm hover:from-zinc-900 hover:to-zinc-900"
+                ? "btn w-full bg-white text-gray-700 border border-gray-200 shadow-sm hover:bg-gray-50"
+                : "btn w-full bg-linear-to-t from-blue-600 to-blue-500 text-white shadow-sm hover:shadow-md"
             }
           >
             Try for Free
@@ -354,10 +354,10 @@ export default function HomePage() {
             <div className="sf-surface flex h-14 items-center justify-between px-3">
               <Link
                 href="/"
-                className="flex items-center justify-center rounded-sm bg-white shadow-xs shadow-zinc-950/20"
+                className="flex items-center justify-center rounded-lg bg-linear-to-t from-blue-600 to-blue-500 shadow-sm"
               >
-                <div className="flex h-8 w-8 items-center justify-center rounded-sm">
-                  <span className="font-inter-tight text-sm font-semibold">
+                <div className="flex h-8 w-8 items-center justify-center rounded-lg">
+                  <span className="font-inter-tight text-sm font-semibold text-white">
                     SF
                   </span>
                 </div>
@@ -366,7 +366,7 @@ export default function HomePage() {
                 <ul className="flex items-center gap-1">
                   <li>
                     <Link
-                      className="flex items-center px-3 py-2 text-sm font-medium text-zinc-500 transition hover:text-zinc-900"
+                      className="flex items-center px-3 py-2 text-sm font-medium text-gray-500 transition hover:text-gray-900"
                       href="/login"
                     >
                       Log in
@@ -374,7 +374,7 @@ export default function HomePage() {
                   </li>
                   <li className="ml-1">
                     <Link
-                      className="btn-sm bg-zinc-900 text-zinc-100 shadow-sm hover:bg-zinc-800"
+                      className="btn-sm bg-linear-to-t from-blue-600 to-blue-500 text-white shadow-sm hover:shadow-md"
                       href="/signup"
                     >
                       Request Demo
@@ -387,17 +387,17 @@ export default function HomePage() {
         </div>
       </header>
 
-      <section className="relative before:absolute before:inset-0 before:-z-10 before:h-80 before:bg-linear-to-b before:from-zinc-100 before:to-transparent before:pointer-events-none">
+      <section className="relative before:absolute before:inset-0 before:-z-10 before:h-80 before:bg-linear-to-br before:from-gray-50 before:to-blue-50/30 before:pointer-events-none">
         <div className="pt-32 pb-12 md:pt-40 md:pb-20">
           <div className="sf-container">
             <div className="mx-auto max-w-3xl pb-12 text-center md:pb-16">
-              <h1 className="font-inter-tight bg-linear-to-r from-zinc-500 via-zinc-900 to-zinc-900 bg-clip-text pb-4 text-4xl font-bold text-transparent md:text-5xl lg:text-6xl">
+              <h1 className="font-inter-tight bg-linear-to-r from-gray-400 via-gray-800 to-gray-800 bg-clip-text pb-4 text-4xl font-bold text-transparent md:text-5xl lg:text-6xl">
                 The AI support{" "}
-                <em className="relative inline-flex items-center justify-center not-italic text-zinc-900">
+                <em className="relative inline-flex items-center justify-center not-italic text-gray-800">
                   {" "}
                   platform
                   <svg
-                    className="absolute -z-10 w-[calc(100%+1rem)] fill-zinc-300"
+                    className="absolute -z-10 w-[calc(100%+1rem)] fill-blue-200"
                     xmlns="http://www.w3.org/2000/svg"
                     width="223"
                     height="62"
@@ -410,20 +410,20 @@ export default function HomePage() {
                 </em>{" "}
                 for cross-functional customer work
               </h1>
-              <p className="text-lg text-zinc-500">
+              <p className="text-lg text-gray-500">
                 SupportFlow gives startups a polished AI-first support platform
                 for grounded replies, conversation operations, knowledge
                 ingestion, and confidence-based escalation.
               </p>
               <div className="mx-auto mt-8 flex max-w-xs flex-col justify-center gap-4 sm:max-w-none sm:flex-row">
                 <Link
-                  className="btn w-full bg-zinc-900 text-zinc-100 shadow-sm hover:bg-zinc-800 sm:w-auto"
+                  className="btn w-full bg-linear-to-t from-blue-600 to-blue-500 text-white shadow-sm hover:shadow-md sm:w-auto"
                   href="/signup"
                 >
                   Request Demo
                 </Link>
                 <Link
-                  className="btn w-full bg-white text-zinc-600 shadow-sm hover:text-zinc-900 sm:w-auto"
+                  className="btn w-full bg-white text-gray-700 border border-gray-200 shadow-sm hover:bg-gray-50 sm:w-auto"
                   href="/login"
                 >
                   Try for Free
@@ -432,7 +432,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="relative mx-auto flex max-w-6xl justify-center px-4 pb-12 sm:px-6 md:pb-20 before:absolute before:-top-12 before:-z-10 before:h-96 before:w-96 before:rounded-full before:bg-zinc-900 before:opacity-[.15] before:blur-3xl">
+          <div className="relative mx-auto flex max-w-6xl justify-center px-4 pb-12 sm:px-6 md:pb-20 before:absolute before:-top-12 before:-z-10 before:h-96 before:w-96 before:rounded-full before:bg-blue-500 before:opacity-[.10] before:blur-3xl">
             <div className="w-full rounded-lg bg-zinc-800 p-0 text-zinc-200 shadow-2xl">
               <div className="flex items-center justify-between border-b border-zinc-700/80 px-5 py-4 text-sm text-zinc-400">
                 <div className="flex items-center gap-4">
@@ -536,14 +536,14 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="relative bg-zinc-50">
+      <section className="relative bg-gray-50/80">
         <div className="py-12 md:py-20">
           <div className="sf-container">
             <div className="mx-auto max-w-3xl pb-12 text-center">
-              <h2 className="font-inter-tight mb-4 text-3xl font-bold text-zinc-900 md:text-4xl">
+              <h2 className="font-inter-tight mb-4 text-3xl font-bold text-gray-800 md:text-4xl">
                 Go further than the speed of support
               </h2>
-              <p className="text-lg text-zinc-500">
+              <p className="text-lg text-gray-500">
                 AI reads your knowledge base, understands conversation context,
                 and helps teams act with more confidence and less friction.
               </p>
@@ -611,10 +611,10 @@ export default function HomePage() {
         <div className="py-12 md:py-20">
           <div className="sf-container">
             <div className="relative mx-auto max-w-3xl pb-12 text-center md:pb-20">
-              <h2 className="font-inter-tight mb-4 text-3xl font-bold text-zinc-900 md:text-4xl">
+              <h2 className="font-inter-tight mb-4 text-3xl font-bold text-gray-800 md:text-4xl">
                 AI-powered features and effects
               </h2>
-              <p className="text-lg text-zinc-500">
+              <p className="text-lg text-gray-500">
                 SupportFlow turns support docs, conversations, and internal
                 playbooks into an operating layer your team can actually use
                 every day.
@@ -769,10 +769,10 @@ export default function HomePage() {
         <div className="py-12 md:py-20">
           <div className="sf-container">
             <div className="relative mx-auto max-w-3xl pb-12 text-center">
-              <h2 className="font-inter-tight mb-4 text-3xl font-bold text-zinc-900 md:text-4xl">
+              <h2 className="font-inter-tight mb-4 text-3xl font-bold text-gray-800 md:text-4xl">
                 Start your journey today
               </h2>
-              <p className="text-lg text-zinc-500">
+              <p className="text-lg text-gray-500">
                 Start running AI-assisted customer support for free. Upgrade
                 when your knowledge base, ticket volume, and team complexity
                 increase.
@@ -904,12 +904,12 @@ export default function HomePage() {
                   SF
                 </div>
               </div>
-              <h2 className="font-inter-tight mb-4 text-3xl font-bold text-zinc-900 md:text-4xl">
+              <h2 className="font-inter-tight mb-4 text-3xl font-bold text-gray-800 md:text-4xl">
                 Start your journey{" "}
                 <em className="relative inline-flex items-end justify-center not-italic">
                   today
                   <svg
-                    className="absolute -z-10 w-[calc(100%+1rem)] fill-zinc-300"
+                    className="absolute -z-10 w-[calc(100%+1rem)] fill-blue-200"
                     xmlns="http://www.w3.org/2000/svg"
                     width="120"
                     height="10"
@@ -921,20 +921,20 @@ export default function HomePage() {
                   </svg>
                 </em>
               </h2>
-              <p className="mb-8 text-lg text-zinc-500">
+              <p className="mb-8 text-lg text-gray-500">
                 SupportFlow removes support chaos by connecting AI assistance,
                 inbox execution, and knowledge operations in one premium
                 workspace.
               </p>
               <div className="mx-auto flex max-w-xs flex-col gap-4 sm:max-w-none sm:inline-flex sm:flex-row sm:justify-center sm:space-x-4 sm:space-y-0">
                 <Link
-                  className="btn w-full bg-zinc-900 text-zinc-100 shadow-sm hover:bg-zinc-800 sm:w-auto"
+                  className="btn w-full bg-linear-to-t from-blue-600 to-blue-500 text-white shadow-sm hover:shadow-md sm:w-auto"
                   href="/signup"
                 >
                   Request Demo
                 </Link>
                 <Link
-                  className="btn w-full bg-white text-zinc-600 shadow-sm hover:text-zinc-900 sm:w-auto"
+                  className="btn w-full bg-white text-gray-700 border border-gray-200 shadow-sm hover:bg-gray-50 sm:w-auto"
                   href="/login"
                 >
                   Try for Free

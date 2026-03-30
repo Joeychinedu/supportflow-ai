@@ -39,15 +39,15 @@
 
 @layer base {
   :root {
-    --bg: #ffffff;
+    --bg: #f9fafb;
     --panel: #ffffff;
     --panel-strong: #fafafa;
-    --foreground: #18181b;
-    --muted: #71717a;
-    --line: rgba(228, 228, 231, 0.9);
-    --brand: #18181b;
-    --brand-dark: #09090b;
-    --accent: #27272a;
+    --foreground: #1f2937;
+    --muted: #6b7280;
+    --line: rgba(229, 231, 235, 0.9);
+    --brand: #2563eb;
+    --brand-dark: #1d4ed8;
+    --accent: #3b82f6;
     --success: #15803d;
   }
 
@@ -67,8 +67,8 @@
   body {
     margin: 0;
     background:
-      radial-gradient(circle at top center, rgba(24, 24, 27, 0.06), transparent 24%),
-      linear-gradient(180deg, #ffffff 0%, #fafafa 40%, #f4f4f5 100%);
+      radial-gradient(circle at top center, rgba(59, 130, 246, 0.04), transparent 24%),
+      linear-gradient(180deg, #f9fafb 0%, #f3f4f6 40%, #f0f1f3 100%);
   }
 
   a {
@@ -82,7 +82,7 @@
 }
 
 @utility sf-card {
-  @apply rounded-2xl border border-zinc-200/80 bg-white shadow-[0_1px_2px_0_rgba(24,24,27,0.04),0_16px_40px_-24px_rgba(24,24,27,0.24)];
+  @apply rounded-2xl border border-gray-200/60 bg-white/70 backdrop-blur-sm shadow-lg shadow-black/[0.03];
 }
 
 @utility sf-shell {
@@ -96,15 +96,12 @@
 }
 
 @utility sf-surface {
-  @apply rounded-2xl border border-transparent;
-  background:
-    linear-gradient(var(--color-white), var(--color-white)) padding-box,
-    linear-gradient(120deg, var(--color-zinc-300), var(--color-zinc-100), var(--color-zinc-300)) border-box;
-  box-shadow: 0 1px 2px 0 rgba(24, 24, 27, 0.04), 0 12px 32px -24px rgba(24, 24, 27, 0.18);
+  @apply rounded-2xl border border-gray-200/60 bg-white/70 backdrop-blur-sm;
+  box-shadow: 0 4px 24px -4px rgba(0, 0, 0, 0.03), 0 1px 2px rgba(0, 0, 0, 0.02);
 }
 
 @utility sf-pill {
-  @apply inline-flex items-center rounded-full border border-zinc-200 bg-white px-3 py-1 text-xs font-medium uppercase tracking-[0.18em] text-zinc-500 shadow-sm;
+  @apply inline-flex items-center rounded-full border border-gray-200 bg-white/80 backdrop-blur-sm px-3 py-1 text-xs font-medium uppercase tracking-[0.18em] text-gray-500 shadow-sm;
 }
 
 @utility sf-muted {
@@ -124,19 +121,31 @@
 }
 
 @utility sf-button-primary {
-  @apply bg-zinc-900 text-zinc-100 shadow-sm hover:bg-zinc-800;
+  @apply bg-gradient-to-t from-blue-600 to-blue-500 text-white shadow-sm hover:shadow-md;
 }
 
 @utility sf-button-secondary {
-  @apply border-zinc-200 bg-white text-zinc-600 shadow-sm hover:border-zinc-300 hover:bg-zinc-50 hover:text-zinc-900;
+  @apply border-gray-200 bg-white text-gray-700 shadow-sm hover:border-gray-300 hover:bg-gray-50 hover:text-gray-900;
 }
 
 @utility sf-input {
-  @apply w-full rounded-md border border-zinc-200 bg-white px-4 py-2 text-sm text-zinc-700 shadow-sm shadow-black/5 outline-none placeholder:text-zinc-400 focus:border-zinc-400;
+  @apply w-full rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-sm text-gray-700 shadow-sm shadow-black/5 outline-none placeholder:text-gray-400 focus:border-blue-300 focus:ring-1 focus:ring-blue-300;
 }
 
 @utility sf-textarea {
-  @apply w-full rounded-md border border-zinc-200 bg-white px-4 py-3 text-sm text-zinc-700 shadow-sm shadow-black/5 outline-none placeholder:text-zinc-400 focus:border-zinc-400;
+  @apply w-full rounded-lg border border-gray-200 bg-white px-4 py-3 text-sm text-gray-700 shadow-sm shadow-black/5 outline-none placeholder:text-gray-400 focus:border-blue-300 focus:ring-1 focus:ring-blue-300;
+}
+
+@utility glass-card {
+  @apply rounded-2xl border border-gray-200/60 bg-white/70 backdrop-blur-sm shadow-lg shadow-black/[0.03];
+}
+
+@utility btn-primary {
+  @apply inline-flex items-center justify-center rounded-lg bg-gradient-to-t from-blue-600 to-blue-500 px-4 py-2.5 text-sm font-medium text-white shadow-sm transition-all hover:shadow-md;
+}
+
+@utility btn-secondary {
+  @apply inline-flex items-center justify-center rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-sm font-medium text-gray-700 shadow-sm transition-all hover:bg-gray-50;
 }
 
 @utility no-scrollbar {

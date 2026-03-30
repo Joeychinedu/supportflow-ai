@@ -27,11 +27,11 @@ export default async function SettingsPage({
           <Link
             key={title}
             href={href}
-            className="rounded-lg border border-transparent p-6 transition hover:-translate-y-0.5 [background:linear-gradient(var(--color-white),var(--color-zinc-50))_padding-box,linear-gradient(120deg,var(--color-zinc-300),var(--color-zinc-100),var(--color-zinc-300))_border-box]"
+            className="rounded-2xl border border-gray-200/60 bg-white/70 backdrop-blur-sm p-6 shadow-lg shadow-black/[0.03] transition hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/[0.05]"
           >
-            <div className="text-xs uppercase tracking-[0.18em] text-zinc-500">Settings module</div>
-            <h2 className="font-inter-tight mt-3 text-2xl font-semibold text-zinc-900">{title}</h2>
-            <p className="mt-4 text-sm leading-7 text-zinc-500">{body}</p>
+            <div className="text-xs uppercase tracking-[0.18em] text-gray-500">Settings module</div>
+            <h2 className="font-inter-tight mt-3 text-2xl font-semibold text-gray-800">{title}</h2>
+            <p className="mt-4 text-sm leading-7 text-gray-500">{body}</p>
           </Link>
         ))}
       </div>
