@@ -1,6 +1,34 @@
-import type { DashboardOverview } from "@supportflow/types";
-
-export type DashboardOverviewResponse = DashboardOverview & { workspaceId: string };
+export type DashboardOverviewResponse = {
+  workspaceId: string;
+  stats: {
+    openTickets: number;
+    resolutionRate: number;
+    aiAssistRate: number;
+    kbCoverage: number;
+  };
+  recentConversations: Array<{
+    id: string;
+    subject: string;
+    customerName: string;
+    status: string;
+    updatedAt: string;
+  }>;
+  unresolvedTickets: Array<{
+    id: string;
+    subject: string;
+    priority: string;
+    assignedTo: string | null;
+  }>;
+  knowledgeHealth: {
+    publishedArticles: number;
+    staleSources: number;
+    failedIngestions: number;
+  };
+  aiConfidence: {
+    average: number;
+    lowConfidenceCount: number;
+  };
+};
 
 export interface ConversationsListResponse {
   workspaceId: string;
