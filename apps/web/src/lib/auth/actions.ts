@@ -4,7 +4,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { SESSION_COOKIE_NAME, WORKSPACE_COOKIE_NAME } from "./constants";
 
-const API_BASE_URL = process.env.API_BASE_URL ?? "http://localhost:4000/api";
+const API_BASE_URL = process.env.API_BASE_URL || "http://127.0.0.1:8000/api";
 
 type AuthActionState = {
   error?: string;
@@ -15,7 +15,9 @@ type AuthActionState = {
 
 async function parseAuthResponse(response: Response) {
   if (!response.ok) {
-    const body = (await response.json().catch(() => null)) as { message?: string } | null;
+    const body = (await response.json().catch(() => null)) as {
+      message?: string;
+    } | null;
     return {
       ok: false,
       error: body?.message ?? "Authentication request failed",
@@ -51,15 +53,31 @@ async function parseAuthResponse(response: Response) {
   };
 }
 
-export async function loginAction(_: AuthActionState, formData: FormData): Promise<AuthActionState> {
-  const response = await fetch(`${API_BASE_URL}/auth/login`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      email: String(formData.get("email") ?? ""),
-      password: String(formData.get("password") ?? ""),
-    }),
-  });
+export async function loginAction(
+  _: AuthActionState,
+  formData: FormData,
+): Promise<AuthActionState> {
+  const url = `${API_BASE_URL}/auth/login`;
+  console.log("[LOGIN] API_BASE_URL env:", JSON.stringify(process.env.API_BASE_URL));
+  console.log("[LOGIN] Resolved URL:", url);
+  console.log("[LOGIN] URL length:", url.length);
+  console.log("[LOGIN] URL charCodes:", [...url].map(c => c.charCodeAt(0)).join(","));
+
+  let response: Response;
+  try {
+    response = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        email: String(formData.get("email") ?? ""),
+        password: String(formData.get("password") ?? ""),
+      }),
+    });
+  } catch (err) {
+    console.error("[LOGIN] Fetch failed:", err);
+    console.error("[LOGIN] Cause:", (err as any)?.cause);
+    return { error: `Fetch failed: ${(err as any)?.cause?.message || (err as Error).message}` };
+  }
 
   const result = await parseAuthResponse(response);
 
@@ -70,7 +88,10 @@ export async function loginAction(_: AuthActionState, formData: FormData): Promi
   redirect(`/app/${result.workspaceSlug}/dashboard`);
 }
 
-export async function signupAction(_: AuthActionState, formData: FormData): Promise<AuthActionState> {
+export async function signupAction(
+  _: AuthActionState,
+  formData: FormData,
+): Promise<AuthActionState> {
   const response = await fetch(`${API_BASE_URL}/auth/signup`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -92,24 +113,6 @@ export async function signupAction(_: AuthActionState, formData: FormData): Prom
   redirect(`/app/${result.workspaceSlug}/dashboard`);
 }
 
-export async function logoutAction() {
-  const cookieStore = await cookies();
-  const token = cookieStore.get(SESSION_COOKIE_NAME)?.value;
-
-  if (token) {
-    await fetch(`${API_BASE_URL}/auth/logout`, {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    }).catch(() => undefined);
-  }
-
-  cookieStore.delete(SESSION_COOKIE_NAME);
-  cookieStore.delete(WORKSPACE_COOKIE_NAME);
-  redirect("/login");
-}
-
 export async function forgotPasswordAction(
   _: AuthActionState,
   formData: FormData,
@@ -122,9 +125,11 @@ export async function forgotPasswordAction(
     }),
   });
 
-  const body = (await response.json().catch(() => null)) as
-    | { message?: string; resetUrl?: string; delivery?: { previewFilePath?: string } }
-    | null;
+  const body = (await response.json().catch(() => null)) as {
+    message?: string;
+    resetUrl?: string;
+    delivery?: { previewFilePath?: string };
+  } | null;
 
   if (!response.ok) {
     return {
@@ -133,10 +138,17 @@ export async function forgotPasswordAction(
   }
 
   return {
-    success: body?.message ?? "Reset link prepared.",
+    success: body?.message ?? "Check your email for a reset link",
     resetUrl: body?.resetUrl,
     previewFilePath: body?.delivery?.previewFilePath,
   };
+}
+
+export async function logoutAction() {
+  const cookieStore = await cookies();
+  cookieStore.delete(SESSION_COOKIE_NAME);
+  cookieStore.delete(WORKSPACE_COOKIE_NAME);
+  redirect("/login");
 }
 
 export async function resetPasswordAction(
@@ -153,13 +165,11 @@ export async function resetPasswordAction(
     }),
   });
 
-  const body = (await response.json().catch(() => null)) as
-    | {
-        message?: string;
-        token?: string;
-        workspace?: { slug: string } | null;
-      }
-    | null;
+  const body = (await response.json().catch(() => null)) as {
+    message?: string;
+    token?: string;
+    workspace?: { slug: string } | null;
+  } | null;
 
   if (!response.ok || !body?.token) {
     return {
@@ -185,8 +195,9 @@ export async function resetPasswordAction(
       path: "/",
       maxAge: 60 * 60 * 24 * 14,
     });
-    redirect(`/app/${body.workspace.slug}/dashboard`);
   }
 
-  redirect("/login");
+  return {
+    success: "Password reset successfully",
+  };
 }

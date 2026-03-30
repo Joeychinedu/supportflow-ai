@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getSessionToken } from "@/src/lib/auth/server";
 
-const API_BASE_URL = process.env.API_BASE_URL ?? "http://localhost:4000/api";
+const API_BASE_URL = process.env.API_BASE_URL || "http://127.0.0.1:8000/api";
 
 async function proxy(request: NextRequest, context: { params: Promise<{ path: string[] }> }) {
   const { path } = await context.params;
