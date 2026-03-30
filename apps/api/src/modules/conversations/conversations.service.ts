@@ -1,7 +1,7 @@
 import { Injectable } from "@nestjs/common";
 import type { ConversationPriority, ConversationStatus } from "@prisma/client";
 import { PrismaService } from "../../prisma/prisma.service.js";
-import type { AddConversationNoteDto, UpdateConversationDto } from "./dto/conversation.dto.js";
+import type { AddConversationNoteDto, AddMessageDto, UpdateConversationDto } from "./dto/conversation.dto.js";
 
 @Injectable()
 export class ConversationsService {
@@ -142,6 +142,65 @@ export class ConversationsService {
         priority: body.priority as ConversationPriority | undefined,
       },
     });
+  }
+
+  async addMessage(workspaceId: string, conversationId: string, body: AddMessageDto) {
+    const workspace = await this.prisma.workspace.findFirstOrThrow({
+      where: {
+        OR: [{ id: workspaceId }, { slug: workspaceId }],
+      },
+      select: { id: true },
+    });
+
+    const conversation = await this.prisma.conversation.findFirstOrThrow({
+      where: {
+        id: conversationId,
+        workspaceId: workspace.id,
+      },
+      select: { id: true },
+    });
+
+    return this.prisma.conversationMessage.create({
+      data: {
+        conversationId: conversation.id,
+        senderType: "agent",
+        content: body.content.trim(),
+      },
+    });
+  }
+
+  async getMessages(workspaceId: string, conversationId: string) {
+    const workspace = await this.prisma.workspace.findFirstOrThrow({
+      where: {
+        OR: [{ id: workspaceId }, { slug: workspaceId }],
+      },
+      select: { id: true },
+    });
+
+    const conversation = await this.prisma.conversation.findFirstOrThrow({
+      where: {
+        id: conversationId,
+        workspaceId: workspace.id,
+      },
+      select: { id: true },
+    });
+
+    const messages = await this.prisma.conversationMessage.findMany({
+      where: { conversationId: conversation.id },
+      orderBy: { createdAt: "asc" },
+    });
+
+    return {
+      workspaceId: workspace.id,
+      conversationId: conversation.id,
+      items: messages.map((m) => ({
+        id: m.id,
+        senderType: m.senderType,
+        content: m.content,
+        confidenceScore: m.confidenceScore,
+        createdAt: m.createdAt.toISOString(),
+      })),
+    };
   }
 
   async addNote(workspaceId: string, conversationId: string, body: AddConversationNoteDto) {

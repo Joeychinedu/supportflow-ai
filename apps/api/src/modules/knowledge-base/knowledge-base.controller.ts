@@ -1,11 +1,12 @@
 import { Body, Controller, Get, Param, Patch, Post, UploadedFile, UseGuards, UseInterceptors } from "@nestjs/common";
 import { FileInterceptor } from "@nestjs/platform-express";
 import { SessionAuthGuard } from "../auth/session-auth.guard.js";
+import { WorkspaceGuard } from "../auth/workspace.guard.js";
 import { CreateArticleDto, UpdateArticleDto } from "./dto/article.dto.js";
 import { CreateSourceDto, IngestSourceDto, UpdateSourceDto } from "./dto/source.dto.js";
 import { KnowledgeBaseService } from "./knowledge-base.service.js";
 
-@UseGuards(SessionAuthGuard)
+@UseGuards(SessionAuthGuard, WorkspaceGuard)
 @Controller("workspaces/:workspaceId/knowledge")
 export class KnowledgeBaseController {
   constructor(private readonly knowledgeBaseService: KnowledgeBaseService) {}

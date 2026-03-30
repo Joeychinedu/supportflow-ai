@@ -19,3 +19,9 @@ export class AddConversationNoteDto {
   content!: string;
 }
 
+export class AddMessageDto {
+  @IsString()
+  @MinLength(1)
+  content!: string;
+}
+

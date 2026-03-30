@@ -1,9 +1,10 @@
 import { Body, Controller, Param, Post, UseGuards } from "@nestjs/common";
 import { SessionAuthGuard } from "../auth/session-auth.guard.js";
+import { WorkspaceGuard } from "../auth/workspace.guard.js";
 import { AssistDto, EscalateDto, SuggestReplyDto } from "./dto/ai.dto.js";
 import { AiService } from "./ai.service.js";
 
-@UseGuards(SessionAuthGuard)
+@UseGuards(SessionAuthGuard, WorkspaceGuard)
 @Controller("workspaces/:workspaceId/ai")
 export class AiController {
   constructor(private readonly aiService: AiService) {}

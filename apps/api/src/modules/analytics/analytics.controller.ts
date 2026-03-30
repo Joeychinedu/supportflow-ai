@@ -1,8 +1,9 @@
 import { Controller, Get, Param, UseGuards } from "@nestjs/common";
 import { SessionAuthGuard } from "../auth/session-auth.guard.js";
+import { WorkspaceGuard } from "../auth/workspace.guard.js";
 import { AnalyticsService } from "./analytics.service.js";
 
-@UseGuards(SessionAuthGuard)
+@UseGuards(SessionAuthGuard, WorkspaceGuard)
 @Controller("workspaces/:workspaceId/dashboard")
 export class AnalyticsController {
   constructor(private readonly analyticsService: AnalyticsService) {}
